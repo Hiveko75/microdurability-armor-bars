@@ -27,7 +27,7 @@ jobs:
       - name: Compile against Minecraft ${{ matrix.mc }}
         run: |
           chmod +x ./gradlew
-          ./gradlew compileJava -Pmc=${{ matrix.mc }} --stacktrace
+          bash .github/mc-gradle.sh ${{ matrix.mc }} compileJava -Pmc=${{ matrix.mc }} --stacktrace
           mkdir -p javap
           for c in $(cd build/classes/java/main && find . -name '*.class' | sort); do
             javap -c -p -v "build/classes/java/main/$c" | grep -v -E '^(Classfile|  Last modified|  SHA-256|  MD5 checksum)' > "javap/$(echo ${c#./} | tr / _).txt"
