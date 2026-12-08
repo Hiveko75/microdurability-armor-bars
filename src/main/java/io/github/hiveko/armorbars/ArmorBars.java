@@ -67,10 +67,25 @@ public class ArmorBars implements ClientModInitializer {
         HudElementRegistry.attachElementAfter(
                 VanillaHudElements.HOTBAR,
                 Identifier.fromNamespaceAndPath(MOD_ID, "armor_bars"),
-                ArmorBars::render);
+                new Element());
     }
 
-    private static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    /**
+     * The HUD element. Fabric API's HudElement has one method, called {@code extractRenderState}; up to 26.3 it
+     * also gets a DeltaTracker, from 26.4 on only the GuiGraphicsExtractor. This class has both, so the same jar
+     * works on every version (each version calls the one its interface declares).
+     */
+    private static final class Element implements net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement {
+        public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+            render(graphics);
+        }
+
+        public void extractRenderState(GuiGraphicsExtractor graphics) {
+            render(graphics);
+        }
+    }
+
+    private static void render(GuiGraphicsExtractor graphics) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (player == null || isStatusAreaHidden(mc)) {

@@ -47,7 +47,7 @@ jobs:
           cat > notes.md <<'NOTES'
           Tiny armor durability bars above the hotbar, a stripped-down version of [microDurability](https://modrinth.com/mod/microdurability) by pajic: armor bars only, no low-durability warning.
 
-          - **New:** Minecraft **26.1.2** support. One jar for 26.1.2, 26.2 and 26.3 (CI compiles it against all three and checks the bytecode is identical). Hiding the HUD with F1 also hides the bars on every version.
+          - **New:** Minecraft **26.4** support. One jar for 26.1.2, 26.2, 26.3 and 26.4 (CI compiles it against all four and checks the bytecode is identical). 1.0.2 and older do not work on 26.4: Fabric API changed the HUD element's method there.
 
           Requires Fabric API. Client-side only. MIT license.
           NOTES
